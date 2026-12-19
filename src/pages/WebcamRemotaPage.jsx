@@ -1,4 +1,3 @@
-import SendToPc from '../components/SendToPc.jsx';
 import { useEffect, useState } from 'react';
 import {
   Activity,
@@ -10,7 +9,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Download,
+  Clock3,
   Lock,
   Maximize2,
   Power,
@@ -59,7 +58,7 @@ const STEPS = [
   {
     num: '01',
     title: 'Installa sul PC',
-    text: 'Scarica, estrai e fai doppio clic su configura.bat: installa tutto da solo.',
+    text: 'La procedura guidata configurerà la webcam sul tuo PC Windows.',
   },
   {
     num: '02',
@@ -319,8 +318,8 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
                 className="wr-btn-primary"
                 onClick={(e) => scrollToSection(e, 'wr-scarica')}
               >
-                <Download size={17} aria-hidden="true" />
-                <span>Scarica per Windows</span>
+                <Clock3 size={17} aria-hidden="true" />
+                <span lang="en">Coming soon</span>
               </a>
               <a
                 href="#wr-come-funziona"
@@ -663,8 +662,8 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
         </div>
       </section>
 
-      {/* 8. Scarica */}
-      <section id="wr-scarica" className="wr-section wr-section-alt">
+      {/* 8. Disponibilità */}
+      <section aria-labelledby="wr-release-title" id="wr-scarica" className="wr-section wr-section-alt">
         <div className="container">
           <Reveal>
             <div className="wr-download-card">
@@ -676,26 +675,10 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
                   height="54"
                 />
               </div>
-              <h2>Pronto in 5 minuti.</h2>
+              <span className="wr-kicker">Webcam Remota per Windows</span>
+              <h2 id="wr-release-title" lang="en">Coming soon</h2>
               <p className="wr-download-sub">
-                Scarica il pacchetto gratuito per Windows senza registrarti e senza
-                lasciare dati personali.
-              </p>
-
-              <SendToPc />
-              <a
-                href="https://github.com/Gherrapowa/gherra-portfolio/releases/latest/download/webcam-remota.zip"
-                rel="noopener noreferrer"
-                className="wr-btn-primary wr-btn-large"
-              >
-                <Download size={19} aria-hidden="true" />
-                <span>Scarica per Windows (.zip)</span>
-              </a>
-
-              <p className="wr-download-hint">
-                Dopo il download: estrai la cartella, fai doppio clic su{' '}
-                <strong>configura.bat</strong> e segui le istruzioni. La guida completa
-                è nel file <strong>LEGGIMI.md</strong>.
+                L’app è ancora in preparazione. Quando sarà pronta, potrai scaricarla gratis da questa pagina.
               </p>
             </div>
           </Reveal>
@@ -708,7 +691,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
           <Reveal>
             <div className="wr-section-head">
               <span className="wr-kicker">Domande frequenti</span>
-              <h2>Tutto chiaro prima di scaricare.</h2>
+              <h2>Come funziona Webcam Remota?</h2>
             </div>
           </Reveal>
 
@@ -810,8 +793,8 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
           className="dock-primary-btn"
           onClick={(e) => scrollToSection(e, 'wr-scarica')}
         >
-          <Download size={16} aria-hidden="true" />
-          <span>Installa sul PC</span>
+          <Clock3 size={16} aria-hidden="true" />
+          <span lang="en">Coming soon</span>
         </a>
 
         {allProjects.length > 1 && (

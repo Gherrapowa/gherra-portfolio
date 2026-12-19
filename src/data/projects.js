@@ -8,7 +8,7 @@ export const projects = [
   {
     id: 'webcam-remota',
     preview: {
-      tags: ['Windows', 'Gratis'],
+      tags: ['Windows', 'Coming soon'],
       summary: 'Guarda la webcam del PC dal telefono e ricevi avvisi su Telegram.',
       phone: '/projects/webcam-remota/04-telefono-live.jpg',
     },
