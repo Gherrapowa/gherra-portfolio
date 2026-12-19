@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+.env*
+*.zip
+.DS_Store
+Thumbs.db
