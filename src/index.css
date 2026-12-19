@@ -2653,9 +2653,16 @@ a {
 .wr-hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   align-items: center;
+}
+
+.wr-hero-grid > *,
+.wr-how-grid > *,
+.wr-split-section > *,
+.wr-req-card > * {
+  min-width: 0;
 }
 
 .wr-status-row {
@@ -2980,7 +2987,7 @@ a {
 /* How It Works */
 .wr-how-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
 }
@@ -3019,9 +3026,14 @@ a {
 /* Split Sections (Surveillance & Security) */
 .wr-split-section {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: center;
+}
+
+.wr-split-copy {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .wr-split-copy p {
@@ -3037,6 +3049,9 @@ a {
   border: 1px solid var(--wr-border);
   border-radius: 16px;
   padding: 16px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .wr-commands-title {
@@ -3053,8 +3068,11 @@ a {
   display: flex;
   flex-wrap: nowrap;
   gap: 7px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 2px;
 }
 
@@ -3267,7 +3285,7 @@ a {
 /* Requirements */
 .wr-req-card {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   background: var(--wr-card);
   border: 1px solid var(--wr-border);
