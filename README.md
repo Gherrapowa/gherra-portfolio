@@ -2,8 +2,8 @@
 
 Portfolio minimalista **mobile-first** realizzato in **React + Vite** per presentare i miei progetti reali nati con il **vibe coding** insieme a **Claude**, **ChatGPT** e **Gemini**.
 
-- **Sito online:** https://ai-portfolio-liart-three.vercel.app
-- **Progetto in vetrina:** [Webcam Remota](https://ai-portfolio-liart-three.vercel.app/progetti/webcam-remota) (download ospitato su [GitHub Releases](https://github.com/Gherrapowa/gherra-portfolio/releases/latest) per azzerare il consumo di banda su Vercel).
+- **Sito online:** https://gherra.vercel.app
+- **Progetto in vetrina:** [Webcam Remota](https://gherra.vercel.app/progetti/webcam-remota) (download ospitato su [GitHub Releases](https://github.com/Gherrapowa/gherra-portfolio/releases/latest) per azzerare il consumo di banda su Vercel).
 
 ## Avvio locale
 
