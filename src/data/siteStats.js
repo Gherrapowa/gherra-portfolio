@@ -1,0 +1,77 @@
+// Statistiche reali misurate sui 3 repository dei progetti (esclusi node_modules,
+// dist, lockfile, listini generati e cartelle di build).
+export const siteStats = {
+  eyebrow: 'Numeri verificati · Codebase reale',
+  title: 'Dietro le quinte del vibe coding.',
+  subtitle:
+    'Righe di codice, file sorgente e linguaggi calcolati direttamente sui progetti pubblicati — zero numeri inventati.',
+  kpis: [
+    {
+      id: 'loc',
+      value: 15900,
+      suffix: '+',
+      label: 'Righe di codice',
+      sublabel: 'Misurate sui 3 progetti reali',
+    },
+    {
+      id: 'files',
+      value: 67,
+      suffix: '+',
+      label: 'File sorgente',
+      sublabel: '6 linguaggi e stack diversi',
+    },
+    {
+      id: 'parts',
+      value: 366,
+      suffix: '',
+      label: 'Parti PC catalogate',
+      sublabel: 'Database live di PC Ghe Builder',
+    },
+    {
+      id: 'cost',
+      value: 0,
+      suffix: ' €',
+      label: 'Costo server / mese',
+      sublabel: 'Vercel Hobby + GitHub Releases',
+    },
+  ],
+  languages: [
+    { name: 'TypeScript / TSX', pct: 41, lines: '6.510', color: '#3178C6' },
+    { name: 'JavaScript / JSX', pct: 23, lines: '3.737', color: '#D97706' },
+    { name: 'CSS', pct: 23, lines: '3.638', color: '#0284C7' },
+    { name: 'Python', pct: 9, lines: '1.468', color: '#10A37F' },
+    { name: 'HTML & Script', pct: 4, lines: '545', color: '#D97757' },
+  ],
+  projectsBreakdown: [
+    {
+      id: 'pc-ghe-builder',
+      title: 'PC Ghe Builder',
+      lines: '6.794',
+      files: 33,
+      stack: 'TypeScript · React 19 · Vite 8',
+      highlight: '366 parti HW · 9 componenti UI · PWA offline',
+      route: '/progetti/pc-ghe-builder',
+      accent: '#0284C7',
+    },
+    {
+      id: 'gherra-portfolio',
+      title: 'Gherra Portfolio',
+      lines: '6.211+',
+      files: 21,
+      stack: 'React 18 · Vite 6 · CSS Mobile-First',
+      highlight: 'Pagine dinamiche · Animazioni · Rewrite Vercel',
+      route: '/',
+      accent: '#161614',
+    },
+    {
+      id: 'webcam-remota',
+      title: 'Webcam Remota',
+      lines: '2.893',
+      files: 13,
+      stack: 'Python · JS · OpenCV · YOLOX',
+      highlight: 'Server Flask locale · App mobile · Avvisi Telegram',
+      route: '/progetti/webcam-remota',
+      accent: '#4F8CFF',
+    },
+  ],
+};

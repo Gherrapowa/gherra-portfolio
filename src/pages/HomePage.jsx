@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react';
 import Hero from '../components/Hero.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import StatsSection from '../components/StatsSection.jsx';
 import ToolsStrip from '../components/ToolsStrip.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll.js';
@@ -224,6 +225,8 @@ export default function HomePage({
           )}
         </div>
       </section>
+
+      <StatsSection onNavigate={onNavigate} />
 
       <ToolsStrip projects={projects} onSelectTool={onFilterChange} />
     </>

@@ -58,6 +58,17 @@ export const projects = [
     repoUrl: 'https://github.com/Gherrapowa/gherra-portfolio/releases/latest',
     isExample: false,
     badgeLabel: 'Progetto reale',
+    codeStats: {
+      lines: '2.893',
+      files: 13,
+      primaryLang: 'Python',
+      languages: [
+        { name: 'Python', pct: 51, color: '#10A37F' },
+        { name: 'JavaScript', pct: 25, color: '#D97706' },
+        { name: 'CSS', pct: 14, color: '#0284C7' },
+        { name: 'HTML & Batch', pct: 10, color: '#D97757' },
+      ],
+    },
   },
   {
     id: 'pc-ghe-builder',
@@ -88,10 +99,20 @@ export const projects = [
     },
     layoutVariant: 'studio',
     metrics: [
+      { label: 'Righe di codice', value: '6.794' },
+      { label: 'Parti hardware', value: '366' },
       { label: 'Modalità', value: 'PWA Offline' },
-      { label: 'Categorie HW', value: '08' },
-      { label: 'Prezzi', value: 'Live / 24h' },
     ],
+    codeStats: {
+      lines: '6.794',
+      files: 33,
+      primaryLang: 'TypeScript',
+      languages: [
+        { name: 'TypeScript / TSX', pct: 96, color: '#3178C6' },
+        { name: 'HTML', pct: 3, color: '#D97757' },
+        { name: 'CSS', pct: 1, color: '#0284C7' },
+      ],
+    },
     description:
       'Una Progressive Web App mobile-first dal look scuro OLED pensata per progettare, aggiornare e ottimizzare il tuo PC da gaming evitando errori di incompatibilità, con stima FPS (1080p, 1440p, 4K), modalità upgrade e prezzi aggiornati.',
     challenge:

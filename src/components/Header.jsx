@@ -47,6 +47,9 @@ export default function Header({ totalProjects, onNavigate, isDarkPage = false }
           <a href="/#galleria" onClick={(event) => handleNav(event, '/', 'galleria')}>
             Galleria
           </a>
+          <a href="/#statistiche" onClick={(event) => handleNav(event, '/', 'statistiche')}>
+            Statistiche
+          </a>
           <a href="/#ai-usate" onClick={(event) => handleNav(event, '/', 'ai-usate')}>
             AI usate
           </a>
@@ -85,6 +88,9 @@ export default function Header({ totalProjects, onNavigate, isDarkPage = false }
           <div className="container mobile-nav-list">
             <a href="/#galleria" onClick={(event) => handleNav(event, '/', 'galleria')}>
               Galleria
+            </a>
+            <a href="/#statistiche" onClick={(event) => handleNav(event, '/', 'statistiche')}>
+              Statistiche
             </a>
             <a href="/#ai-usate" onClick={(event) => handleNav(event, '/', 'ai-usate')}>
               AI usate

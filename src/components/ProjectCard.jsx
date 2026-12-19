@@ -95,6 +95,16 @@ export default function ProjectCard({ project, onNavigate }) {
           <p className="card-tagline">{project.tagline}</p>
         </a>
 
+        {project.codeStats && (
+          <div className="card-code-meta" aria-label="Statistiche codice del progetto">
+            <span>{project.codeStats.lines} righe</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.codeStats.files} file</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.codeStats.primaryLang}</span>
+          </div>
+        )}
+
         <div className="card-footer">
           <span className="card-category">{project.category}</span>
 

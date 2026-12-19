@@ -304,6 +304,61 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
         </section>
       )}
 
+      {/* Codebase X-Ray */}
+      {project.codeStats && (
+        <section className="project-section">
+          <div className="container">
+            <Reveal>
+              <div className="code-xray-card">
+                <div className="code-xray-head">
+                  <div>
+                    <span className="project-kicker">Radiografia del codice</span>
+                    <h2>Dati reali del repository</h2>
+                  </div>
+                  <div className="code-xray-pills">
+                    <span>{project.codeStats.lines} righe</span>
+                    <span>{project.codeStats.files} file</span>
+                    <span>{project.codeStats.primaryLang}</span>
+                  </div>
+                </div>
+
+                <div
+                  className="stats-lang-bar"
+                  role="img"
+                  aria-label={`Distribuzione linguaggi di ${project.title}`}
+                >
+                  {project.codeStats.languages.map((lang) => (
+                    <div
+                      key={lang.name}
+                      className="stats-lang-segment"
+                      style={{
+                        width: `${lang.pct}%`,
+                        backgroundColor: lang.color,
+                      }}
+                      title={`${lang.name}: ${lang.pct}%`}
+                    />
+                  ))}
+                </div>
+
+                <div className="stats-lang-legend">
+                  {project.codeStats.languages.map((lang) => (
+                    <div key={lang.name} className="stats-lang-item">
+                      <span
+                        className="stats-lang-dot"
+                        style={{ backgroundColor: lang.color }}
+                        aria-hidden="true"
+                      />
+                      <span className="stats-lang-name">{lang.name}</span>
+                      <span className="stats-lang-meta">{lang.pct}%</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Highlights */}
       {project.highlights && project.highlights.length > 0 && (
         <section className="project-section">
