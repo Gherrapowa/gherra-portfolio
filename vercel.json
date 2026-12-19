@@ -1,5 +1,31 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/pc-builder",
+      "destination": "/pc-builder/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/pc-builder/sw.js",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/pc-builder/prices.json",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/pc-builder/",
+      "destination": "https://pc-ghe-builder.vercel.app/"
+    },
+    {
+      "source": "/pc-builder/:path*",
+      "destination": "https://pc-ghe-builder.vercel.app/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

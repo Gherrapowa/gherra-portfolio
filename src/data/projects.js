@@ -59,4 +59,75 @@ export const projects = [
     isExample: false,
     badgeLabel: 'Progetto reale',
   },
+  {
+    id: 'pc-ghe-builder',
+    title: 'PC Ghe Builder',
+    tagline:
+      'Configuratore PC OLED mobile-first con verifica di compatibilità, stima FPS, prezzi live e funzionamento offline (PWA).',
+    year: '2026',
+    category: 'Web App & PWA',
+    aiTools: ['gemini', 'claude'],
+    coverImage: '/projects/pc-ghe-builder/desktop-builder.png',
+    coverAlt:
+      'Dashboard desktop di PC Ghe Builder con configuratore componenti, stima FPS, consumi e prezzi.',
+    gallery: [
+      {
+        src: '/projects/pc-ghe-builder/desktop-builder.png',
+        caption: '01 — Dashboard desktop con stima FPS, consumi e compatibilità in tempo reale.',
+      },
+      {
+        src: '/projects/pc-ghe-builder/mobile-builder.png',
+        caption: '02 — Configuratore OLED mobile-first con controlli budget e compatibilità.',
+      },
+    ],
+    theme: {
+      accent: '#0284C7',
+      accentSoft: '#EFF8FF',
+      tintBg: '#F2F7FB',
+      borderTint: '#C7E2F7',
+    },
+    layoutVariant: 'studio',
+    metrics: [
+      { label: 'Modalità', value: 'PWA Offline' },
+      { label: 'Categorie HW', value: '08' },
+      { label: 'Prezzi', value: 'Live / 24h' },
+    ],
+    description:
+      'Una Progressive Web App mobile-first dal look scuro OLED pensata per progettare, aggiornare e ottimizzare il tuo PC da gaming evitando errori di incompatibilità, con stima FPS (1080p, 1440p, 4K), modalità upgrade e prezzi aggiornati.',
+    challenge:
+      'Scegliere componenti PC compatibili su smartphone è spesso scomodo tra tabelle dense, consumi incerti e prezzi che cambiano continuamente.',
+    solution:
+      'PC Ghe Builder offre un’interfaccia chiara e installabile anche offline: verifica automaticamente socket, chipset, RAM e alimentatore, stima gli FPS e permette di confrontare un upgrade con la propria configurazione attuale.',
+    aiRole:
+      'Sviluppato in approccio Multi-AI: Gemini per il prototipo iniziale e la pipeline di aggiornamento prezzi; Claude per l’architettura PWA, la rifinitura dell’interfaccia e i controlli di sicurezza.',
+    processSteps: [
+      {
+        step: '01',
+        title: 'Catalogo & compatibilità',
+        ai: 'Gemini',
+        detail: 'Strutturazione delle 8 categorie hardware e delle regole automatiche per socket, consumi e ingombri.',
+      },
+      {
+        step: '02',
+        title: 'Interfaccia OLED & FPS',
+        ai: 'Claude',
+        detail: 'Progettazione del configuratore mobile-first, del pannello stima FPS e della modalità Upgrade.',
+      },
+      {
+        step: '03',
+        title: 'PWA & prezzi live',
+        ai: 'Multi-AI',
+        detail: 'Service worker offline con aggiornamento prezzi locale controllato e privacy by default.',
+      },
+    ],
+    highlights: [
+      'Controllo istantaneo di compatibilità e consumi su 8 categorie hardware',
+      'Stima FPS in 1080p, 1440p e 4K più modalità Upgrade dedicata',
+      'Installabile come app (PWA) con supporto offline e privacy locale (nessun account)',
+    ],
+    demoUrl: '/pc-builder/',
+    repoUrl: '',
+    isExample: false,
+    badgeLabel: 'Progetto reale',
+  },
 ];
