@@ -9,7 +9,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock3,
+  Github,
   Lock,
   Maximize2,
   Power,
@@ -20,6 +20,20 @@ import {
   X,
 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
+
+function ReleaseLink({ className }) {
+  return (
+    <a
+      href="https://github.com/Gherrapowa/gherra-portfolio/releases/latest"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      <Github size={17} aria-hidden="true" />
+      <span>Scarica su GitHub</span>
+    </a>
+  );
+}
 
 const FEATURES = [
   {
@@ -221,7 +235,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
     event.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: id === 'wr-scarica' ? 'instant' : 'auto', block: 'start' });
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
   };
 
@@ -313,14 +327,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
             </p>
 
             <div className="wr-hero-ctas">
-              <a
-                href="#wr-scarica"
-                className="wr-btn-primary"
-                onClick={(e) => scrollToSection(e, 'wr-scarica')}
-              >
-                <Clock3 size={17} aria-hidden="true" />
-                <span lang="en">Coming soon</span>
-              </a>
+              <ReleaseLink className="wr-btn-primary" />
               <a
                 href="#wr-come-funziona"
                 className="wr-btn-secondary"
@@ -676,10 +683,12 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
                 />
               </div>
               <span className="wr-kicker">Webcam Remota per Windows</span>
-              <h2 id="wr-release-title" lang="en">Coming soon</h2>
+              <h2 id="wr-release-title">Scarica l’app gratuita</h2>
               <p className="wr-download-sub">
-                L’app è ancora in preparazione. Quando sarà pronta, potrai scaricarla gratis da questa pagina.
+                Su GitHub, apri la sezione <strong>Assets</strong> e scegli <strong>webcam-remota.zip</strong>.
+                Sul PC, estrai la cartella e avvia <strong>configura.bat</strong>.
               </p>
+              <ReleaseLink className="wr-btn-primary" />
             </div>
           </Reveal>
         </div>
@@ -788,14 +797,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
           <ArrowLeft size={18} aria-hidden="true" />
         </a>
 
-        <a
-          href="#wr-scarica"
-          className="dock-primary-btn"
-          onClick={(e) => scrollToSection(e, 'wr-scarica')}
-        >
-          <Clock3 size={16} aria-hidden="true" />
-          <span lang="en">Coming soon</span>
-        </a>
+        <ReleaseLink className="dock-primary-btn" />
 
         {allProjects.length > 1 && (
           <a
