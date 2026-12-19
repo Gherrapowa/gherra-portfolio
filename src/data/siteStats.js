@@ -1,10 +1,8 @@
 // Statistiche reali misurate sui 3 repository dei progetti (esclusi node_modules,
 // dist, lockfile, listini generati e cartelle di build).
 export const siteStats = {
-  eyebrow: 'Numeri verificati · Codebase reale',
-  title: 'Dietro le quinte del vibe coding.',
-  subtitle:
-    'Righe di codice, file sorgente e linguaggi calcolati direttamente sui progetti pubblicati — zero numeri inventati.',
+  eyebrow: 'I due prodotti e il portfolio',
+  title: 'Dietro le quinte',
   kpis: [
     {
       id: 'loc',

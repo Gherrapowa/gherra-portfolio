@@ -82,7 +82,7 @@ export default function StatsSection({ onNavigate }) {
             <div>
               <p className="stats-eyebrow">{siteStats.eyebrow}</p>
               <h2 id="stats-heading">{siteStats.title}</h2>
-              <p>{siteStats.subtitle}</p>
+
             </div>
           </div>
         </Reveal>
@@ -99,6 +99,8 @@ export default function StatsSection({ onNavigate }) {
           ))}
         </div>
 
+        <details className="breakdown">
+          <summary>Linguaggi e dati per progetto</summary>
         <Reveal delay={120}>
           <div className="stats-lang-card">
             <div className="stats-lang-head">
@@ -170,6 +172,7 @@ export default function StatsSection({ onNavigate }) {
             </Reveal>
           ))}
         </div>
+        </details>
       </div>
     </section>
   );

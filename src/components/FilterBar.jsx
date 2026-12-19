@@ -1,18 +1,32 @@
-import { Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { aiToolsMeta } from '../data/siteConfig.js';
 
 export default function FilterBar({
+  count,
   filters,
   activeFilter,
   onFilterChange,
   searchQuery,
   onSearchChange,
 }) {
+  const [searchOpen, setSearchOpen] = useState(Boolean(searchQuery));
+  const [filtersOpen, setFiltersOpen] = useState(filters[0].count > 4);
   return (
     <section id="galleria" className="filter-section" aria-label="Filtri della galleria">
       <div className="container">
-        <div className="filter-bar">
-          <div className="filter-pills" role="tablist" aria-label="Filtra per modello AI">
+        <div className="catalog">
+          <h2>Progetti <span aria-live="polite">{count}</span></h2>
+          <button aria-label="Cerca progetti" aria-expanded={searchOpen}
+            onClick={() => setSearchOpen(!searchOpen)}>
+            <Search size={18} />
+          </button>
+          <button aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+            <SlidersHorizontal size={17} /> Filtri
+          </button>
+        </div>
+        {filtersOpen && (
+          <div className="filter-pills" role="group" aria-label="Filtra per modello AI">
             {filters.map((filter) => {
               const isActive = activeFilter === filter.id;
               const toolMeta = aiToolsMeta[filter.id];
@@ -21,8 +35,7 @@ export default function FilterBar({
                 <button
                   key={filter.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   className={`filter-pill ${isActive ? 'active' : ''}`}
                   onClick={() => onFilterChange(filter.id)}
                 >
@@ -50,9 +63,11 @@ export default function FilterBar({
             })}
           </div>
 
-          <div className="search-wrap">
+        )}
+        {searchOpen && <div className="search-wrap">
             <Search className="search-icon" size={15} aria-hidden="true" />
             <input
+              autoFocus={!searchQuery}
               type="search"
               className="search-input"
               placeholder="Cerca titolo, categoria o AI..."
@@ -70,8 +85,7 @@ export default function FilterBar({
                 <X size={13} />
               </button>
             )}
-          </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

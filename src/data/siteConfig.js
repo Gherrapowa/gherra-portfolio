@@ -2,10 +2,7 @@
 export const siteConfig = {
   brand: 'Gherra Portfolio',
   ownerName: 'Gherra',
-  eyebrow: 'Gherra · Progetti & Vibe Coding',
-  headline: 'Le mie idee, trasformate in prodotti con il vibe coding.',
-  subtitle:
-    'App, strumenti e prototipi progettati a partire da problemi reali: la mia visione creativa, costruita insieme a Claude, ChatGPT e Gemini.',
+  subtitle: 'Creo strumenti per problemi quotidiani con il vibe coding e l’intelligenza artificiale.',
   contacts: {
     email: '',
     github: 'https://github.com/Gherrapowa',

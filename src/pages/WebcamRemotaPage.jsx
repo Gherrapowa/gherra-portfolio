@@ -1,3 +1,4 @@
+import SendToPc from '../components/SendToPc.jsx';
 import { useEffect, useState } from 'react';
 import {
   Activity,
@@ -181,6 +182,12 @@ const FAQS = [
 ];
 
 export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
+  useEffect(() => {
+    if (window.location.hash === '#wr-scarica') {
+      document.getElementById('wr-scarica')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
   const [selectedCmd, setSelectedCmd] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
@@ -215,7 +222,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
     event.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: id === 'wr-scarica' ? 'instant' : 'auto', block: 'start' });
     }
   };
 
@@ -275,13 +282,6 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
             </a>
           </nav>
 
-          <a
-            href="#wr-scarica"
-            className="wr-subbar-cta"
-            onClick={(e) => scrollToSection(e, 'wr-scarica')}
-          >
-            Scarica
-          </a>
         </div>
       </div>
 
@@ -682,13 +682,14 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
                 lasciare dati personali.
               </p>
 
+              <SendToPc />
               <a
                 href="https://github.com/Gherrapowa/gherra-portfolio/releases/latest/download/webcam-remota.zip"
                 rel="noopener noreferrer"
                 className="wr-btn-primary wr-btn-large"
               >
                 <Download size={19} aria-hidden="true" />
-                <span>Scarica Webcam Remota (.zip)</span>
+                <span>Scarica per Windows (.zip)</span>
               </a>
 
               <p className="wr-download-hint">
@@ -793,12 +794,12 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
       {/* Mobile sticky bottom dock */}
       <nav className="mobile-project-dock wr-mobile-dock" aria-label="Azioni rapide">
         <a
-          href="/"
+          href="/#galleria"
           className="dock-nav-btn"
           aria-label="Torna alla galleria"
           onClick={(event) => {
             event.preventDefault();
-            onNavigate('/');
+            onNavigate('/', { hash: 'galleria' });
           }}
         >
           <ArrowLeft size={18} aria-hidden="true" />
@@ -810,7 +811,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
           onClick={(e) => scrollToSection(e, 'wr-scarica')}
         >
           <Download size={16} aria-hidden="true" />
-          <span>Scarica</span>
+          <span>Installa sul PC</span>
         </a>
 
         {allProjects.length > 1 && (

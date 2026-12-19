@@ -7,6 +7,11 @@
 export const projects = [
   {
     id: 'webcam-remota',
+    preview: {
+      tags: ['Windows', 'Gratis'],
+      summary: 'Guarda la webcam del PC dal telefono e ricevi avvisi su Telegram.',
+      phone: '/projects/webcam-remota/04-telefono-live.jpg',
+    },
     title: 'Webcam Remota',
     tagline:
       'Controlla la webcam del tuo PC Windows dal telefono, anche col 4G, con riconoscimento IA e avvisi su Telegram.',
@@ -72,6 +77,12 @@ export const projects = [
   },
   {
     id: 'pc-ghe-builder',
+    preview: {
+      tags: ['Web app', 'PWA'],
+      summary: 'Configura il tuo PC da gaming, verifica la compatibilità e stima gli FPS.',
+      desktop: '/projects/pc-ghe-builder/desktop.webp',
+      phone: '/projects/pc-ghe-builder/mobile.webp',
+    },
     title: 'PC Ghe Builder',
     tagline:
       'Configuratore PC OLED mobile-first con verifica di compatibilità, stima FPS, prezzi live e funzionamento offline (PWA).',

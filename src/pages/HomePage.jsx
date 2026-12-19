@@ -17,19 +17,6 @@ export default function HomePage({
   onSearchChange,
   onNavigate,
 }) {
-  const uniqueModelsCount = useMemo(() => {
-    const models = new Set();
-    projects.forEach((project) => {
-      project.aiTools.forEach((tool) => models.add(tool));
-    });
-    return models.size;
-  }, [projects]);
-
-  const liveDemosCount = useMemo(
-    () => projects.filter((project) => Boolean(project.demoUrl)).length,
-    [projects]
-  );
-
   const filters = useMemo(() => {
     const candidates = [
       {
@@ -119,13 +106,9 @@ export default function HomePage({
 
   return (
     <>
-      <Hero
-        totalProjects={projects.length}
-        uniqueModelsCount={uniqueModelsCount}
-        liveDemosCount={liveDemosCount}
-      />
-
+      <Hero />
       <FilterBar
+        count={totalCount}
         filters={filters}
         activeFilter={activeFilter}
         onFilterChange={onFilterChange}
@@ -135,7 +118,7 @@ export default function HomePage({
 
       <section className="gallery-section" aria-label="Galleria progetti">
         <div className="container">
-          <div className="gallery-meta">
+          {hasActiveFilters && <div className="gallery-meta">
             <span>
               {totalCount === 0
                 ? '0 progetti trovati'
@@ -144,7 +127,6 @@ export default function HomePage({
                   }`}
             </span>
 
-            {hasActiveFilters && (
               <button
                 type="button"
                 className="gallery-reset-link"
@@ -152,8 +134,7 @@ export default function HomePage({
               >
                 Ripristina filtri
               </button>
-            )}
-          </div>
+          </div>}
 
           {visibleItems.length > 0 ? (
             <>
@@ -174,7 +155,7 @@ export default function HomePage({
               </div>
 
               {/* Infinite scroll sentinel & status */}
-              <div ref={sentinelRef} className="infinite-scroll-area" aria-live="polite">
+              <div ref={sentinelRef} className={totalCount > 2 ? "infinite-scroll-area" : undefined} aria-live="polite">
                 {hasMore ? (
                   <div className="infinite-loader">
                     {isLoadingMore ? (
@@ -192,15 +173,10 @@ export default function HomePage({
                       </button>
                     )}
                   </div>
-                ) : (
+                ) : totalCount > 2 && (
                   <div className="infinite-end">
                     <span className="infinite-end-line" aria-hidden="true" />
-                    <p>
-                      {totalCount === 1
-                        ? 'Altri progetti in arrivo presto.'
-                        : `Hai esplorato tutti i ${totalCount} progetti`}
-                    </p>
-                    {totalCount > 2 && (
+                    <p>Hai esplorato tutti i {totalCount} progetti</p>
                       <button
                         type="button"
                         className="back-to-top-btn"
@@ -209,7 +185,6 @@ export default function HomePage({
                         <span>Torna in cima</span>
                         <ArrowUp size={14} aria-hidden="true" />
                       </button>
-                    )}
                   </div>
                 )}
               </div>

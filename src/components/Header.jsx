@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { siteConfig, aiToolsMeta } from '../data/siteConfig.js';
 
-export default function Header({ totalProjects, onNavigate, isDarkPage = false }) {
+export default function Header({ onNavigate, isDarkPage = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Header({ totalProjects, onNavigate, isDarkPage = false }
 
         <nav className="header-nav" aria-label="Navigazione principale">
           <a href="/#galleria" onClick={(event) => handleNav(event, '/', 'galleria')}>
-            Galleria
+            Progetti
           </a>
           <a href="/#statistiche" onClick={(event) => handleNav(event, '/', 'statistiche')}>
             Statistiche
@@ -57,15 +57,6 @@ export default function Header({ totalProjects, onNavigate, isDarkPage = false }
         </nav>
 
         <div className="header-actions">
-          <a
-            href="/#galleria"
-            className="header-count"
-            title="Progetti pubblicati in galleria"
-            onClick={(event) => handleNav(event, '/', 'galleria')}
-          >
-            {totalProjects} {totalProjects === 1 ? 'progetto' : 'progetti'}
-          </a>
-
           <button
             type="button"
             className="mobile-menu-btn"
@@ -87,7 +78,7 @@ export default function Header({ totalProjects, onNavigate, isDarkPage = false }
         >
           <div className="container mobile-nav-list">
             <a href="/#galleria" onClick={(event) => handleNav(event, '/', 'galleria')}>
-              Galleria
+              Progetti
             </a>
             <a href="/#statistiche" onClick={(event) => handleNav(event, '/', 'statistiche')}>
               Statistiche

@@ -36,7 +36,6 @@ export default function App() {
     <>
       <ScrollProgress color={progressColor} />
       <Header
-        totalProjects={projects.length}
         onNavigate={navigate}
         isDarkPage={isWebcamRemota}
       />

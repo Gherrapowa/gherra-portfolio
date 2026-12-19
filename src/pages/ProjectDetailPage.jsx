@@ -79,19 +79,6 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
             {String(currentIdx + 1).padStart(2, '0')} · {project.title}
           </span>
 
-          {project.demoUrl ? (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-subbar-demo"
-            >
-              <span>Demo</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          ) : (
-            <span />
-          )}
         </div>
       </div>
 
@@ -146,7 +133,7 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
                       rel="noopener noreferrer"
                       className="btn-accent"
                     >
-                      <span>Apri Demo Live</span>
+                      <span>Prova ora</span>
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}
@@ -385,6 +372,7 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
         <div className="container">
           <Reveal>
             <div className="project-pager">
+              {allProjects.length > 2 && (
               <a
                 href={`/progetti/${prevProject.id}`}
                 className="project-pager-prev"
@@ -399,6 +387,7 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
                   <strong>{prevProject.title}</strong>
                 </div>
               </a>
+              )}
 
               <a
                 href={`/progetti/${nextProject.id}`}
@@ -431,15 +420,11 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
 
       {/* Mobile Sticky Bottom Dock */}
       <nav className="mobile-project-dock" aria-label="Azioni rapide progetto">
-        <a
-          href={`/progetti/${prevProject.id}`}
-          className="dock-nav-btn"
-          aria-label={`Progetto precedente: ${prevProject.title}`}
+        <a href="/#galleria" className="dock-nav-btn" aria-label="Torna alla galleria"
           onClick={(event) => {
             event.preventDefault();
-            onNavigate(`/progetti/${prevProject.id}`);
-          }}
-        >
+            onNavigate('/', { hash: 'galleria' });
+          }}>
           <ArrowLeft size={18} aria-hidden="true" />
         </a>
 
@@ -450,7 +435,7 @@ export default function ProjectDetailPage({ project, allProjects, onNavigate }) 
             rel="noopener noreferrer"
             className="dock-primary-btn"
           >
-            <span>Apri Demo Live</span>
+            <span>Prova ora</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         ) : (
