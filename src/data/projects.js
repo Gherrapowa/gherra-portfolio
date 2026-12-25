@@ -6,6 +6,33 @@
 
 export const projects = [
   {
+    id: 'luma',
+    title: 'Luma',
+    preview: {
+      tags: ['Windows', 'IA locale'],
+      summary: 'Inizia un video sul PC e continua dal telefono, con sottotitoli tradotti in locale.',
+    },
+    year: '2026',
+    category: 'Desktop & IA Locale',
+    aiTools: ['chatgpt'],
+    tagline: 'La tua videoteca sul PC, a portata di telefono.',
+    description: 'Luma raccoglie i video delle cartelle che scegli in un unico catalogo. Aprilo dal browser del telefono sulla stessa rete Wi-Fi e riprendi la visione dal punto in cui ti eri fermato.',
+    coverImage: '/projects/luma/cover.svg',
+    coverAlt: 'Luma, videoteca locale per Windows e smartphone',
+    theme: {
+      accent: '#7040d5', accentSoft: '#f0e9ff', tintBg: '#f8f5ff', borderTint: '#ddd0fa',
+    },
+    challenge: 'Per guardare sul telefono un video salvato sul PC spesso bisogna copiarlo, recuperare i sottotitoli e cercare a mano il minuto in cui ci si era fermati.',
+    solution: 'Il PC ospita il catalogo e prepara i video per il browser. Una volta abbinato il telefono, puoi scegliere un titolo e avviare la riproduzione senza trasferire prima il file.',
+    aiRole: 'Luma usa Whisper per trascrivere il parlato e un modello linguistico locale per tradurre i sottotitoli. Il lavoro viene eseguito sul PC, anche quando guardi il video dal telefono.',
+    highlights: [
+      'Scegli le cartelle da includere e cerca i titoli nel catalogo.',
+      'Abbina il telefono sulla rete di casa e riprendi la visione.',
+      'Carica sottotitoli esistenti o generali a partire dai dialoghi.',
+    ],
+    isExample: false,
+  },
+  {
     id: 'webcam-remota',
     preview: {
       tags: ['Windows', 'Gratis'],
