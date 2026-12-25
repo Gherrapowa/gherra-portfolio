@@ -257,3 +257,4 @@ body { background:radial-gradient(ellipse 740px 390px at 50% 0,#241c41,transpare
 
 .showcase.gherraflix-video-plus h3 { font-size:clamp(23px,2.1vw,30px); }
 .project-hero-title,.stats-project-top strong { overflow-wrap:anywhere; }
+.modal-gallery-bar { background:var(--surface); color:var(--ink-secondary); border-color:var(--border); }
