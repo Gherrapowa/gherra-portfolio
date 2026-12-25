@@ -7,6 +7,15 @@
 export const projects = [
   {
     id: 'luma',
+    codeStats: {
+      lines: '1.885', files: 8, primaryLang: 'Python',
+      languages: [
+        { name: 'Python', pct: 51, color: '#55dfbd' },
+        { name: 'JavaScript', pct: 29, color: '#ffcb75' },
+        { name: 'CSS', pct: 17, color: '#69ceff' },
+        { name: 'HTML & Batch', pct: 3, color: '#ff9289' },
+      ],
+    },
     title: 'Luma',
     preview: {
       tags: ['Windows', 'IA locale'],
@@ -20,7 +29,7 @@ export const projects = [
     coverImage: '/projects/luma/cover.svg',
     coverAlt: 'Luma, videoteca locale per Windows e smartphone',
     theme: {
-      accent: '#7040d5', accentSoft: '#f0e9ff', tintBg: '#f8f5ff', borderTint: '#ddd0fa',
+      accent: '#c6acff', accentSoft: '#2d2248', tintBg: '#19142b', borderTint: '#514076',
     },
     challenge: 'Per guardare sul telefono un video salvato sul PC spesso bisogna copiarlo, recuperare i sottotitoli e cercare a mano il minuto in cui ci si era fermati.',
     solution: 'Il PC ospita il catalogo e prepara i video per il browser. Una volta abbinato il telefono, puoi scegliere un titolo e avviare la riproduzione senza trasferire prima il file.',
@@ -71,10 +80,10 @@ export const projects = [
       },
     ],
     theme: {
-      accent: '#4F8CFF',
-      accentSoft: '#EDF4FF',
-      tintBg: '#F1F5FC',
-      borderTint: '#C9DCFF',
+      accent: '#9abaff',
+      accentSoft: '#202b48',
+      tintBg: '#121b30',
+      borderTint: '#34476c',
     },
     customPage: 'webcam-remota',
     description:
@@ -97,7 +106,7 @@ export const projects = [
       languages: [
         { name: 'Python', pct: 51, color: '#10A37F' },
         { name: 'JavaScript', pct: 25, color: '#D97706' },
-        { name: 'CSS', pct: 14, color: '#0284C7' },
+        { name: 'CSS', pct: 14, color: '#6fdcff' },
         { name: 'HTML & Batch', pct: 10, color: '#D97757' },
       ],
     },
@@ -130,10 +139,10 @@ export const projects = [
       },
     ],
     theme: {
-      accent: '#0284C7',
-      accentSoft: '#EFF8FF',
-      tintBg: '#F2F7FB',
-      borderTint: '#C7E2F7',
+      accent: '#6fdcff',
+      accentSoft: '#122f40',
+      tintBg: '#0e202e',
+      borderTint: '#275067',
     },
     layoutVariant: 'studio',
     metrics: [
@@ -148,7 +157,7 @@ export const projects = [
       languages: [
         { name: 'TypeScript / TSX', pct: 96, color: '#3178C6' },
         { name: 'HTML', pct: 3, color: '#D97757' },
-        { name: 'CSS', pct: 1, color: '#0284C7' },
+        { name: 'CSS', pct: 1, color: '#6fdcff' },
       ],
     },
     description:

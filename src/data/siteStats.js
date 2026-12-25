@@ -1,75 +1,55 @@
-// Statistiche reali misurate sui 3 repository dei progetti (esclusi node_modules,
-// dist, lockfile, listini generati e cartelle di build).
+import { projects } from './projects.js';
+
+const portfolio = __PORTFOLIO_STATS__;
+const format = value => value.toLocaleString('it-IT');
+const apps = projects.filter(p => !p.isExample);
+const stack = {
+  luma: 'Python · JavaScript · Whisper',
+  'webcam-remota': 'Python · OpenCV · YOLOX',
+  'pc-ghe-builder': 'TypeScript · React · Vite',
+};
+const projectsBreakdown = apps.filter(p => p.codeStats).map(p => ({
+  id: p.id, title: p.title, lines: p.codeStats.lines, files: p.codeStats.files,
+  stack: stack[p.id] || p.codeStats.primaryLang, highlight: p.preview?.summary || p.tagline,
+  route: '/progetti/' + p.id, accent: p.theme.accent,
+}));
+projectsBreakdown.push({
+  id: 'gherra-portfolio', title: 'Gherra Portfolio',
+  lines: format(portfolio.js + portfolio.css + portfolio.html), files: portfolio.files,
+  stack: 'React · Vite · CSS', highlight: 'Il sito che raccoglie le app e le loro schede tecniche.',
+  route: '/', accent: '#a1e4ce',
+});
+const total = projectsBreakdown.reduce((sum, p) => sum + Number(p.lines.replaceAll('.', '')), 0);
+const files = projectsBreakdown.reduce((sum, p) => sum + p.files, 0);
+
+// Stime ricavate dalle percentuali delle due schede storiche. Luma e sito sono misurati.
+const counts = {
+  'TypeScript / TSX': 0, 'JavaScript / JSX': portfolio.js + 539,
+  CSS: portfolio.css + 314, Python: 966, 'HTML e script': portfolio.html + 66,
+};
+for (const app of apps) {
+  if (app.id === 'luma' || !app.codeStats) continue;
+  const lines = Number(app.codeStats.lines.replaceAll('.', ''));
+  let used = 0;
+  app.codeStats.languages.forEach(({ name, pct }, index, list) => {
+    const key = Object.keys(counts).find(k => k.startsWith(name.split(' ')[0])) || 'HTML e script';
+    const n = index === list.length - 1 ? lines - used : Math.round(lines * pct / 100);
+    counts[key] += n;
+    used += n;
+  });
+}
+const colors = ['#b79aff', '#ffd17c', '#72cfff', '#66dab9', '#ff958b'];
+const languages = Object.entries(counts).map(([name, n], i) => ({
+  name, lines: format(n), pct: +(100 * n / total).toFixed(1), color: colors[i],
+})).sort((a,b) => b.pct - a.pct);
+
 export const siteStats = {
-  eyebrow: 'I due prodotti e il portfolio',
-  title: 'Dietro le quinte',
+  eyebrow: 'Le app e il portfolio', title: 'Dietro le quinte',
   kpis: [
-    {
-      id: 'loc',
-      value: 15900,
-      suffix: '+',
-      label: 'Righe di codice',
-      sublabel: 'Misurate sui 3 progetti reali',
-    },
-    {
-      id: 'files',
-      value: 67,
-      suffix: '+',
-      label: 'File sorgente',
-      sublabel: '6 linguaggi e stack diversi',
-    },
-    {
-      id: 'parts',
-      value: 366,
-      suffix: '',
-      label: 'Parti PC catalogate',
-      sublabel: 'Database live di PC Ghe Builder',
-    },
-    {
-      id: 'cost',
-      value: 0,
-      suffix: ' €',
-      label: 'Costo server / mese',
-      sublabel: 'Vercel Hobby + GitHub Releases',
-    },
+    { id: 'apps', value: apps.length, label: 'App in portfolio', sublabel: 'Con scheda dedicata' },
+    { id: 'loc', value: total, label: 'Righe di codice', sublabel: 'App e portfolio' },
+    { id: 'files', value: files, label: 'File sorgente', sublabel: 'Esclusi test e risorse' },
+    { id: 'ai', value: new Set(apps.flatMap(p => p.aiTools)).size, label: 'Assistenti IA', sublabel: 'Usati nello sviluppo' },
   ],
-  languages: [
-    { name: 'TypeScript / TSX', pct: 41, lines: '6.510', color: '#3178C6' },
-    { name: 'JavaScript / JSX', pct: 23, lines: '3.737', color: '#D97706' },
-    { name: 'CSS', pct: 23, lines: '3.638', color: '#0284C7' },
-    { name: 'Python', pct: 9, lines: '1.468', color: '#10A37F' },
-    { name: 'HTML & Script', pct: 4, lines: '545', color: '#D97757' },
-  ],
-  projectsBreakdown: [
-    {
-      id: 'pc-ghe-builder',
-      title: 'PC Ghe Builder',
-      lines: '6.794',
-      files: 33,
-      stack: 'TypeScript · React 19 · Vite 8',
-      highlight: '366 parti HW · 9 componenti UI · PWA offline',
-      route: '/progetti/pc-ghe-builder',
-      accent: '#0284C7',
-    },
-    {
-      id: 'gherra-portfolio',
-      title: 'Gherra Portfolio',
-      lines: '6.211+',
-      files: 21,
-      stack: 'React 18 · Vite 6 · CSS Mobile-First',
-      highlight: 'Pagine dinamiche · Animazioni · Rewrite Vercel',
-      route: '/',
-      accent: '#161614',
-    },
-    {
-      id: 'webcam-remota',
-      title: 'Webcam Remota',
-      lines: '2.893',
-      files: 13,
-      stack: 'Python · JS · OpenCV · YOLOX',
-      highlight: 'Server Flask locale · App mobile · Avvisi Telegram',
-      route: '/progetti/webcam-remota',
-      accent: '#4F8CFF',
-    },
-  ],
+  total: format(total), languages, projectsBreakdown,
 };

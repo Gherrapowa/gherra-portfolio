@@ -20,7 +20,7 @@ export default function App() {
       : null;
 
   const isWebcamRemota = activeProject?.customPage === 'webcam-remota';
-  const progressColor = activeProject?.theme?.accent || '#161614';
+  const progressColor = activeProject?.theme?.accent || '#bda5ff';
 
   useEffect(() => {
     if (isWebcamRemota) {

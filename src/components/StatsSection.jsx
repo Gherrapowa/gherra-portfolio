@@ -104,8 +104,8 @@ export default function StatsSection({ onNavigate }) {
         <Reveal delay={120}>
           <div className="stats-lang-card">
             <div className="stats-lang-head">
-              <h3>Distribuzione linguaggi</h3>
-              <span>15.898+ righe totali</span>
+              <h3>Linguaggi di programmazione</h3>
+              <span>{siteStats.total} righe · ripartizione stimata</span>
             </div>
 
             <div
