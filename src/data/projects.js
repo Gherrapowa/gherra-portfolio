@@ -6,7 +6,7 @@
 
 export const projects = [
   {
-    id: 'luma',
+    id: 'gherraflix-video-plus',
     codeStats: {
       lines: '1.885', files: 8, primaryLang: 'Python',
       languages: [
@@ -16,7 +16,7 @@ export const projects = [
         { name: 'HTML & Batch', pct: 3, color: '#ff9289' },
       ],
     },
-    title: 'Luma',
+    title: 'Gherraflix video+',
     preview: {
       tags: ['Windows', 'IA locale'],
       summary: 'Inizia un video sul PC e continua dal telefono, con sottotitoli tradotti in locale.',
@@ -25,15 +25,15 @@ export const projects = [
     category: 'Desktop & IA Locale',
     aiTools: ['chatgpt'],
     tagline: 'La tua videoteca sul PC, a portata di telefono.',
-    description: 'Luma raccoglie i video delle cartelle che scegli in un unico catalogo. Aprilo dal browser del telefono sulla stessa rete Wi-Fi e riprendi la visione dal punto in cui ti eri fermato.',
+    description: 'Gherraflix video+ raccoglie i video delle cartelle che scegli in un unico catalogo. Aprilo dal browser del telefono sulla stessa rete Wi-Fi e riprendi la visione dal punto in cui ti eri fermato.',
     coverImage: '/projects/luma/cover.svg',
-    coverAlt: 'Luma, videoteca locale per Windows e smartphone',
+    coverAlt: 'Gherraflix video+, videoteca locale per Windows e smartphone',
     theme: {
       accent: '#c6acff', accentSoft: '#2d2248', tintBg: '#19142b', borderTint: '#514076',
     },
     challenge: 'Per guardare sul telefono un video salvato sul PC spesso bisogna copiarlo, recuperare i sottotitoli e cercare a mano il minuto in cui ci si era fermati.',
     solution: 'Il PC ospita il catalogo e prepara i video per il browser. Una volta abbinato il telefono, puoi scegliere un titolo e avviare la riproduzione senza trasferire prima il file.',
-    aiRole: 'Luma usa Whisper per trascrivere il parlato e un modello linguistico locale per tradurre i sottotitoli. Il lavoro viene eseguito sul PC, anche quando guardi il video dal telefono.',
+    aiRole: 'Gherraflix video+ usa Whisper per trascrivere il parlato e un modello linguistico locale per tradurre i sottotitoli. Il lavoro viene eseguito sul PC, anche quando guardi il video dal telefono.',
     highlights: [
       'Scegli le cartelle da includere e cerca i titoli nel catalogo.',
       'Abbina il telefono sulla rete di casa e riprendi la visione.',

@@ -6,7 +6,7 @@ function parseRoute(pathname) {
   if (match) {
     return {
       page: 'project',
-      projectId: decodeURIComponent(match[1]),
+      projectId: match[1] === 'luma' ? 'gherraflix-video-plus' : decodeURIComponent(match[1]),
       pathname: cleanPath,
     };
   }

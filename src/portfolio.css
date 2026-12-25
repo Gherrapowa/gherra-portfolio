@@ -217,9 +217,9 @@ body { background:radial-gradient(ellipse 740px 390px at 50% 0,#241c41,transpare
 .filter-pill.active .pill-count { color:#352951; }
 .search-input:focus { border-color:var(--lilac); box-shadow:0 0 0 3px #ad94ff38; }
 .showcase { border:1px solid #ffffff26; box-shadow:inset 0 1px #ffffff0f,0 12px 32px #0003; }
-.showcase.luma { --base:#201533; --glow:#6634a1; --light:#ebd5ff; }
+.showcase.gherraflix-video-plus { --base:#201533; --glow:#6634a1; --light:#ebd5ff; }
 .showcase.webcam-remota { --base:#101932; --glow:#2649a7; --light:#c9dcff; }
-.luma .devices img { width:92%; left:4%; }
+.gherraflix-video-plus .devices img { width:92%; left:4%; }
 .showcase .product-tags span { background:#080b184d; }
 .product-links { flex-wrap:wrap; }
 .product-links a:first-child { color:#10111a; background:var(--light); }
@@ -254,3 +254,6 @@ body { background:radial-gradient(ellipse 740px 390px at 50% 0,#241c41,transpare
   .stats-kpi-card { padding:12px 9px; }
   .stats-kpi-label { font-size:.84rem; }
 }
+
+.showcase.gherraflix-video-plus h3 { font-size:clamp(23px,2.1vw,30px); }
+.project-hero-title,.stats-project-top strong { overflow-wrap:anywhere; }

@@ -4,7 +4,7 @@ const portfolio = __PORTFOLIO_STATS__;
 const format = value => value.toLocaleString('it-IT');
 const apps = projects.filter(p => !p.isExample);
 const stack = {
-  luma: 'Python · JavaScript · Whisper',
+  'gherraflix-video-plus': 'Python · JavaScript · Whisper',
   'webcam-remota': 'Python · OpenCV · YOLOX',
   'pc-ghe-builder': 'TypeScript · React · Vite',
 };
@@ -22,13 +22,13 @@ projectsBreakdown.push({
 const total = projectsBreakdown.reduce((sum, p) => sum + Number(p.lines.replaceAll('.', '')), 0);
 const files = projectsBreakdown.reduce((sum, p) => sum + p.files, 0);
 
-// Stime ricavate dalle percentuali delle due schede storiche. Luma e sito sono misurati.
+// Stime ricavate dalle percentuali delle due schede storiche. Gherraflix video+ e sito sono misurati.
 const counts = {
   'TypeScript / TSX': 0, 'JavaScript / JSX': portfolio.js + 539,
   CSS: portfolio.css + 314, Python: 966, 'HTML e script': portfolio.html + 66,
 };
 for (const app of apps) {
-  if (app.id === 'luma' || !app.codeStats) continue;
+  if (app.id === 'gherraflix-video-plus' || !app.codeStats) continue;
   const lines = Number(app.codeStats.lines.replaceAll('.', ''));
   let used = 0;
   app.codeStats.languages.forEach(({ name, pct }, index, list) => {
