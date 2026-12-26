@@ -1,8 +1,8 @@
-import { projects } from './projects.js';
+import { galleryProjects } from './projects.js';
 
 const portfolio = __PORTFOLIO_STATS__;
 const format = value => value.toLocaleString('it-IT');
-const apps = projects.filter(p => !p.isExample);
+const apps = galleryProjects.filter(p => !p.isExample);
 const stack = {
   'gherraflix-video-plus': 'Python · JavaScript · Whisper',
   'webcam-remota': 'Python · OpenCV · YOLOX',
@@ -11,7 +11,7 @@ const stack = {
 const projectsBreakdown = apps.filter(p => p.codeStats).map(p => ({
   id: p.id, title: p.title, lines: p.codeStats.lines, files: p.codeStats.files,
   stack: stack[p.id] || p.codeStats.primaryLang, highlight: p.preview?.summary || p.tagline,
-  route: '/progetti/' + p.id, accent: p.theme.accent,
+  route: p.path || '/progetti/' + p.id, accent: p.theme.accent,
 }));
 projectsBreakdown.push({
   id: 'gherra-portfolio', title: 'Gherra Portfolio',
@@ -25,7 +25,7 @@ const files = projectsBreakdown.reduce((sum, p) => sum + p.files, 0);
 // Stime ricavate dalle percentuali delle due schede storiche. Gherraflix video+ e sito sono misurati.
 const counts = {
   'TypeScript / TSX': 0, 'JavaScript / JSX': portfolio.js + 539,
-  CSS: portfolio.css + 314, Python: 966, 'HTML e script': portfolio.html + 66,
+  CSS: portfolio.css + 314, Python: 966, 'HTML e script': portfolio.html + 66, 'C#': 0,
 };
 for (const app of apps) {
   if (app.id === 'gherraflix-video-plus' || !app.codeStats) continue;
@@ -38,7 +38,7 @@ for (const app of apps) {
     used += n;
   });
 }
-const colors = ['#b79aff', '#ffd17c', '#72cfff', '#66dab9', '#ff958b'];
+const colors = ['#b79aff', '#ffd17c', '#72cfff', '#66dab9', '#ff958b', '#94f3cc'];
 const languages = Object.entries(counts).map(([name, n], i) => ({
   name, lines: format(n), pct: +(100 * n / total).toFixed(1), color: colors[i],
 })).sort((a,b) => b.pct - a.pct);

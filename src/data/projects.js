@@ -199,3 +199,20 @@ export const projects = [
     badgeLabel: 'Progetto reale',
   },
 ];
+
+// Pagina autonoma con metadati dedicati, fuori dal carosello dei progetti.
+export const galleryProjects = [...projects, {
+  id: 'uso-ai',
+  title: 'Uso AI',
+  path: '/uso-ai',
+  theme: { accent: '#94f3cc' },
+  // UsoAI.zip v1.1.0, sorgente/UsoAI.cs
+  codeStats: { lines: '1.703', files: 1, primaryLang: 'C# · WinForms', languages: [{ name: 'C#', pct: 100 }] },
+  year: '2026',
+  category: 'Widget Windows',
+  aiTools: [],
+  tagline: 'Controlla i limiti di Claude, ChatGPT e Antigravity sul desktop di Windows.',
+  preview: { tags: ['Windows', 'Widget'] },
+  coverImage: '/uso-ai/icona.png',
+  coverAlt: 'Icona di Uso AI',
+}];

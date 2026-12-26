@@ -2,9 +2,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export default function ProjectCard({ project, onNavigate }) {
   const { id, title, demoUrl, preview = {} } = project;
-  const href = `/progetti/${id}`;
+  const href = project.path || `/progetti/${id}`;
   function open(event) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (project.path || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onNavigate(href);
   }

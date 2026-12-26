@@ -7,7 +7,7 @@ import HomePage from './pages/HomePage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import WebcamRemotaPage from './pages/WebcamRemotaPage.jsx';
 import { useRoute } from './hooks/useRoute.js';
-import { projects } from './data/projects.js';
+import { projects, galleryProjects } from './data/projects.js';
 
 export default function App() {
   const { route, navigate } = useRoute();
@@ -43,7 +43,7 @@ export default function App() {
       <main key={route.pathname} className="route-transition">
         {route.page === 'home' && (
           <HomePage
-            projects={projects}
+            projects={galleryProjects}
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
             searchQuery={searchQuery}

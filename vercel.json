@@ -18,6 +18,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/uso-ai", "destination": "/uso-ai/index.html" },
     {
       "source": "/pc-builder/",
       "destination": "https://pc-ghe-builder.vercel.app/"

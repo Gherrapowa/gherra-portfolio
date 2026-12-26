@@ -152,6 +152,7 @@ export default function StatsSection({ onNavigate }) {
                 className="stats-project-card"
                 style={{ '--stat-accent': item.accent }}
                 onClick={(event) => {
+                  if (item.route === '/uso-ai') return;
                   event.preventDefault();
                   onNavigate(item.route);
                 }}

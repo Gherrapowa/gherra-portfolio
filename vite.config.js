@@ -23,7 +23,20 @@ function measurePortfolio() {
   return stats;
 }
 
+// Match the Vercel rewrite in both local dev and production preview.
+function usoAiRoute(server) {
+  server.middlewares.use((req, res, next) => {
+    req.url = req.url.replace(/^\/uso-ai\/?(?=\?|$)/, '/uso-ai/index.html');
+    next();
+  });
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'uso-ai-route',
+    configureServer: usoAiRoute,
+    configurePreviewServer: usoAiRoute,
+  }],
+  build: { rollupOptions: { input: ['index.html', 'uso-ai/index.html'] } },
   define: { __PORTFOLIO_STATS__: JSON.stringify(measurePortfolio()) },
 });
