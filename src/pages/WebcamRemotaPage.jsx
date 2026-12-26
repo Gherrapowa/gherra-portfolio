@@ -97,8 +97,8 @@ const TELEGRAM_COMMANDS = [
 const SECURITY_POINTS = [
   {
     icon: ShieldCheck,
-    title: 'I video restano a casa tua.',
-    text: 'Foto, registrazioni e analisi avvengono sul tuo PC. Nessun cloud, nessun server esterno.',
+    title: 'Archivio locale e invii facoltativi.',
+    text: 'L’analisi avviene sul PC. Se abiliti gli avvisi Telegram, anche foto e brevi video possono essere inviati al servizio.',
   },
   {
     icon: Lock,
@@ -182,7 +182,7 @@ const FAQS = [
   },
   {
     q: 'Dove finiscono foto e video?',
-    a: 'Solo sul tuo PC, nella cartella del programma. Ti arrivano su Telegram solo gli avvisi, se attivi questa funzione.',
+    a: 'Il programma salva i file sul PC. Tailscale gestisce la connessione remota. Se attivi Telegram, i messaggi possono includere foto e clip che passano dai suoi server.',
   },
   {
     q: 'Come riconosce persone e animali?',
@@ -322,8 +322,7 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
             <p className="wr-hero-subtitle">
               Webcam Remota trasforma il PC in una telecamera di sorveglianza privata:
               guardi in diretta, scatti foto, registri video e ricevi un avviso su
-              Telegram quando passa qualcuno. Gratis, senza abbonamenti, e i video
-              restano a casa tua.
+              Telegram quando passa qualcuno. Gli avvisi con foto e video sono facoltativi.
             </p>
 
             <div className="wr-hero-ctas">
@@ -525,7 +524,8 @@ export default function WebcamRemotaPage({ project, allProjects, onNavigate }) {
           <Reveal>
             <div className="wr-section-head">
               <span className="wr-kicker wr-kicker-green">Sicurezza e privacy</span>
-              <h2>Pensata per restare privata fin dal primo giorno.</h2>
+              <h2>Come vengono gestite le riprese</h2>
+              <p>Usa la webcam solo dove sei autorizzato e informa le persone riprese. <a href="/privacy#servizi"><u>Privacy e servizi esterni</u></a></p>
             </div>
           </Reveal>
 

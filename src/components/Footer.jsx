@@ -16,6 +16,7 @@ export default function Footer({ isDarkPage = false }) {
         </div>
 
         <div className="footer-links">
+          <a href="/privacy">Privacy e cookie</a>
           {siteConfig.contacts.email && (
             <a href={`mailto:${siteConfig.contacts.email}`}>
               <Mail size={15} aria-hidden="true" />
