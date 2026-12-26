@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/uso-ai/UsoAI.zip",
+      "destination": "https://raw.githubusercontent.com/Gherrapowa/gherra-portfolio/38dffb4792b0c58b3c44d9bfb090c3f13779844a/public/uso-ai/UsoAI.zip",
+      "permanent": false
+    },
+    {
       "source": "/pc-builder",
       "destination": "/pc-builder/",
       "permanent": true

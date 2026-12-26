@@ -3,6 +3,5 @@ dist
 .vercel
 .env*
 *.zip
-!public/uso-ai/UsoAI.zip
 .DS_Store
 Thumbs.db

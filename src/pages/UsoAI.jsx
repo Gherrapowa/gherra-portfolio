@@ -43,7 +43,7 @@ function UsoAI() {
             <div className="usage-brand"><img src="/uso-ai/icona.png" width="46" height="46" alt="Icona di Uso AI" />Uso AI</div>
             <h1>Quanto ti resta di <span>Claude, ChatGPT e Antigravity</span></h1>
             <p>Un widget per Windows che mostra i limiti dei tre servizi in un solo riquadro, con il tempo che manca all’azzeramento.</p>
-            <a className="usage-download" href="/uso-ai/UsoAI.zip" download="UsoAI.zip"><Download size={19} /> Scarica per Windows</a>
+            <a className="usage-download" href="https://raw.githubusercontent.com/Gherrapowa/gherra-portfolio/38dffb4792b0c58b3c44d9bfb090c3f13779844a/public/uso-ai/UsoAI.zip" download="UsoAI.zip"><Download size={19} /> Scarica per Windows</a>
             <small>Versione 1.1.0 · Windows 10 e 11 · 72 KB</small>
           </div>
           <Widget view="rimanente" primary />
