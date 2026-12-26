@@ -1,7 +1,7 @@
 import { aiToolsMeta } from '../data/siteConfig.js';
 
 export default function ToolsStrip({ projects, onSelectTool }) {
-  const toolOrder = ['claude', 'chatgpt', 'gemini', 'other'];
+  const toolOrder = Object.keys(aiToolsMeta).filter(key => projects.some(p => p.aiTools.includes(key)));
 
   const handleClick = (toolId) => {
     onSelectTool(toolId);

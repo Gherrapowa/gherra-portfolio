@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { aiToolsMeta } from '../data/siteConfig.js';
 
@@ -12,17 +12,23 @@ export default function FilterBar({
 }) {
   const [searchOpen, setSearchOpen] = useState(Boolean(searchQuery));
   const [filtersOpen, setFiltersOpen] = useState(filters[0].count > 4);
+  useEffect(() => {
+    if (activeFilter !== 'all') setFiltersOpen(true);
+  }, [activeFilter]);
   return (
     <section id="galleria" className="filter-section" aria-label="Filtri della galleria">
       <div className="container">
         <div className="catalog">
           <h2>Progetti <span aria-live="polite">{count}</span></h2>
-          <button aria-label="Cerca progetti" aria-expanded={searchOpen}
-            onClick={() => setSearchOpen(!searchOpen)}>
-            <Search size={18} />
+          <button aria-label={searchOpen ? "Chiudi e cancella ricerca" : "Cerca progetti"} aria-expanded={searchOpen}
+            onClick={() => {
+              if (searchOpen) onSearchChange('');
+              setSearchOpen(!searchOpen);
+            }}>
+            {searchOpen ? <X size={18} /> : <Search size={18} />}
           </button>
           <button aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
-            <SlidersHorizontal size={17} /> Filtri
+            <SlidersHorizontal size={17} /> {activeFilter === 'all' || filtersOpen ? 'Filtri' : filters.find(f => f.id === activeFilter)?.label}
           </button>
         </div>
         {filtersOpen && (

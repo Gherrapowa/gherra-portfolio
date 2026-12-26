@@ -210,7 +210,7 @@ export const galleryProjects = [...projects, {
   codeStats: { lines: '1.703', files: 1, primaryLang: 'C# · WinForms', languages: [{ name: 'C#', pct: 100 }] },
   year: '2026',
   category: 'Widget Windows',
-  aiTools: [],
+  aiTools: ['chatgpt', 'claude', 'antigravity'],
   tagline: 'Controlla i limiti di Claude, ChatGPT e Antigravity sul desktop di Windows.',
   preview: { tags: ['Windows', 'Widget'] },
   coverImage: '/uso-ai/icona.png',

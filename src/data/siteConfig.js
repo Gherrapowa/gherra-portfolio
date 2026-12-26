@@ -40,6 +40,12 @@ export const aiToolsMeta = {
     borderColor: '#CFE0FC',
     description: 'Ricerca visiva, prototipazione rapida e verifiche multimodali.',
   },
+  antigravity: {
+    id: 'antigravity',
+    label: 'Antigravity',
+    dotColor: '#B79AFF',
+    description: 'Sviluppo del widget Uso AI per Windows insieme a ChatGPT e Claude.',
+  },
   other: {
     id: 'other',
     label: 'Altre AI',

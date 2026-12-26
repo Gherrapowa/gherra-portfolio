@@ -17,72 +17,25 @@ export default function HomePage({
   onSearchChange,
   onNavigate,
 }) {
-  const filters = useMemo(() => {
-    const candidates = [
-      {
-        id: 'claude',
-        label: aiToolsMeta.claude.label,
-        count: projects.filter((p) => p.aiTools.includes('claude')).length,
-      },
-      {
-        id: 'chatgpt',
-        label: aiToolsMeta.chatgpt.label,
-        count: projects.filter((p) => p.aiTools.includes('chatgpt')).length,
-      },
-      {
-        id: 'gemini',
-        label: aiToolsMeta.gemini.label,
-        count: projects.filter((p) => p.aiTools.includes('gemini')).length,
-      },
-      {
-        id: 'multi',
-        label: 'Multi-AI',
-        count: projects.filter((p) => p.aiTools.length > 1).length,
-      },
-      {
-        id: 'other',
-        label: aiToolsMeta.other.label,
-        count: projects.filter((p) => p.aiTools.includes('other')).length,
-      },
-    ];
-
-    return [
-      { id: 'all', label: 'Tutti', count: projects.length },
-      ...candidates.filter((item) => item.count > 0),
-    ];
-  }, [projects]);
-
-  const filteredProjects = useMemo(() => {
+  const results = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    if (!query) return projects;
+    return projects.filter(project => [
+      project.title, project.tagline, project.category, project.year,
+      project.preview?.summary, ...(project.preview?.tags || []),
+      ...project.aiTools.map(key => aiToolsMeta[key]?.label),
+    ].join(' ').toLowerCase().includes(query));
+  }, [projects, searchQuery]);
 
-    return projects.filter((project) => {
-      const matchesFilter =
-        activeFilter === 'all'
-          ? true
-          : activeFilter === 'multi'
-            ? project.aiTools.length > 1
-            : project.aiTools.includes(activeFilter);
-
-      if (!matchesFilter) return false;
-      if (!query) return true;
-
-      const aiLabels = project.aiTools
-        .map((key) => (aiToolsMeta[key] || aiToolsMeta.other).label)
-        .join(' ');
-
-      const searchable = [
-        project.title,
-        project.tagline,
-        project.category,
-        project.year,
-        aiLabels,
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return searchable.includes(query);
-    });
-  }, [projects, activeFilter, searchQuery]);
+  const matches = (project, id) => id === 'all' ||
+    (id === 'multi' ? project.aiTools.length > 1 : project.aiTools.includes(id));
+  const filters = [
+    { id: 'all', label: 'Tutti' },
+    ...Object.values(aiToolsMeta),
+    { id: 'multi', label: 'Multi-AI' },
+  ].filter(({ id }) => projects.some(p => matches(p, id)))
+    .map(({ id, label }) => ({ id, label, count: results.filter(p => matches(p, id)).length }));
+  const filteredProjects = results.filter(p => matches(p, activeFilter));
 
   const {
     visibleItems,
@@ -203,7 +156,7 @@ export default function HomePage({
 
       <StatsSection onNavigate={onNavigate} />
 
-      <ToolsStrip projects={projects} onSelectTool={onFilterChange} />
+      <ToolsStrip projects={projects} onSelectTool={id => { onSearchChange(''); onFilterChange(id); }} />
     </>
   );
 }
