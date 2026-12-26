@@ -1,7 +1,15 @@
+import { useEffect } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig.js';
 
 export default function Footer({ isDarkPage = false }) {
+  // The footer is mounted after the browser resolves the initial URL fragment.
+  useEffect(() => {
+    if (window.location.hash === '#contatti') {
+      document.getElementById('contatti')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
   return (
     <footer
       id="contatti"
